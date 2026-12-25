@@ -77,6 +77,9 @@ public class PauseScreen extends Screen {
 
       int textWidth = this.font.width(this.title);
       this.addRenderableWidget(new StringWidget(this.width / 2 - textWidth / 2, this.showPauseMenu ? 40 : 10, textWidth, 9, this.title, this.font));
+      if (this.showPauseMenu) {
+         this.addRenderableWidget(net.minecraft.client.gui.components.Button.builder(net.minecraft.network.chat.Component.literal("Client Mods"), b -> this.minecraft.gui.setScreen(new net.minecraft.client.mods.ModMenuScreen())).bounds(this.width / 2 - 102, 16, 204, 20).build());
+      }
       if (this.showPauseMenu && net.lax1dude.eaglercraft.v1_8.minecraft.EaglerHosted.isActive()) {
          this.addRenderableWidget(new RelaySettingsLink(this));
       }

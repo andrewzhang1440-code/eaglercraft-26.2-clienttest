@@ -1993,6 +1993,7 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
       profiler.push("gui");
       this.textInputManager.tick();
       this.gui.tick();
+      net.minecraft.client.mods.ClientMods.onClientTick(this);
       if (this.gui.screen() != null) {
          this.missTime = 10000;
       }

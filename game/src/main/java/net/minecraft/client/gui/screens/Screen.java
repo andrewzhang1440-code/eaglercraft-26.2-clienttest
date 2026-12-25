@@ -394,7 +394,7 @@ public abstract class Screen extends AbstractContainerEventHandler implements Re
    }
 
    protected void extractPanorama(final GuiGraphicsExtractor graphics, final float a) {
-      this.minecraft.gameRenderer.panorama().extractRenderState(graphics, this.width, this.height);
+      net.minecraft.client.mods.TitleParticles.render(graphics, this.width, this.height, (int)this.minecraft.mouseHandler.getScaledXPos(this.minecraft.getWindow()), (int)this.minecraft.mouseHandler.getScaledYPos(this.minecraft.getWindow()));
    }
 
    protected void extractMenuBackground(final GuiGraphicsExtractor graphics) {

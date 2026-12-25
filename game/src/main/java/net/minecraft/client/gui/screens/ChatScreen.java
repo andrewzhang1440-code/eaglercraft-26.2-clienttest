@@ -265,6 +265,8 @@ public class ChatScreen extends Screen {
    }
 
    private @Nullable FormattedCharSequence formatChat(final String text, final int offset) {
+      FormattedCharSequence hidden = net.minecraft.client.mods.ClientMods.formatChatPassword(text);
+      if (hidden != null) return hidden;
       return this.isDraft ? FormattedCharSequence.forward(text, Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true)) : null;
    }
 

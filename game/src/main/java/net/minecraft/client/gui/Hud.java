@@ -225,6 +225,7 @@ public class Hud {
             this.extractHotbarAndDecorations(graphics, deltaTracker);
             this.extractEffects(graphics, deltaTracker);
             this.extractBossOverlay(graphics, deltaTracker);
+            net.minecraft.client.mods.ClientMods.renderHud(this.minecraft, graphics);
          }
 
          this.extractSleepOverlay(graphics, deltaTracker);

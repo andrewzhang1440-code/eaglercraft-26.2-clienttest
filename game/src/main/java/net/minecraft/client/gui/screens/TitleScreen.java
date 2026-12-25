@@ -347,10 +347,10 @@ public class TitleScreen extends Screen {
          this.fadeWidgets(widgetFade);
       }
 
-      this.extractPanorama(graphics, a);
+      net.minecraft.client.mods.TitleParticles.render(graphics, this.width, this.height, mouseX, mouseY);
       super.extractRenderState(graphics, mouseX, mouseY, a);
       this.logoRenderer.extractRenderState(graphics, this.width, this.logoRenderer.keepLogoThroughFade() ? 1.0F : widgetFade);
-      if (this.splash != null && !this.minecraft.options.hideSplashTexts().get()) {
+      if (false && this.splash != null && !this.minecraft.options.hideSplashTexts().get()) {
          this.splash.extractRenderState(graphics, this.width, this.font, widgetFade);
       }
 
