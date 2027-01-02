@@ -13,11 +13,11 @@ const repo = path.resolve(__dirname, "..");
 const diagnostic = process.env.EAGLER_SERVER_DIAGNOSTIC === "1";
 const SERVER_LINK_HEAP_MIN_MIB = 8192;
 const SERVER_LINK_HEAP_MAX_MIB = 12544;
-const SERVER_LINK_HEAP_DEFAULT_MIB = 12544;
+const SERVER_LINK_HEAP_DEFAULT_MIB = 9216;
 // Keep this literal as the source-current prepare-client anchor. Isolated
 // workspaces rewrite it to their conservative 11264 MiB default; an explicit
 // EAGLER_SERVER_LINK_HEAP_MIB override still wins in either checkout.
-const SERVER_LINK_HEAP_DEFAULT_ARG = "-Xmx12544m";
+const SERVER_LINK_HEAP_DEFAULT_ARG = "-Xmx9728m";
 const rawServerLinkHeapMiB = process.env.EAGLER_SERVER_LINK_HEAP_MIB
   ?? String(SERVER_LINK_HEAP_DEFAULT_MIB);
 if (!/^\d+$/.test(rawServerLinkHeapMiB)) {
@@ -201,7 +201,7 @@ withOperationLock(path.join(generated, "standalone-link-cache"), cacheOwner => {
       fs.mkdirSync(outputDirectory, { recursive: true });
       run(process.execPath, [
         path.join(repo, "wasm-toolchain", "run-memory-capped.js"),
-        "--limit-mib", String(serverLinkLimitMiB),
+        "--limit-mib", "14500",
         "--log-file", linkLog,
         "java",
           // JDK 25 compact headers materially shrink TeaVM's millions of dependency

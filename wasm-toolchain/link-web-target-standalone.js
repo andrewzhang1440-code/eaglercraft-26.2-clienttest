@@ -27,7 +27,7 @@ const argv = process.argv.slice(2);
 const targetName = argv[0];
 const diagnostic = argv.includes("--diagnostic");
 const fastAnalysis = argv.includes("--fast-analysis");
-const linkerHeapMiB = Number.parseInt(process.env.EAGLER_LINK_HEAP_MIB || "12288", 10);
+const linkerHeapMiB = Number.parseInt(process.env.EAGLER_LINK_HEAP_MIB || "8192", 10);
 const linkerLimitMiB = Number.parseInt(
   process.env.EAGLER_LINK_CAP_MIB || process.env.EAGLER_BUILD_CAP_MIB || "13312", 10);
 cacheMode(); // Reject malformed cache policy before starting Gradle.
